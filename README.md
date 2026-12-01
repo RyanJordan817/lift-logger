@@ -16,7 +16,7 @@ A workout tracking app that calculate progressive overload using the Epley formu
 ## Features
 
 - Create and Track exercises
-- Log sets with weight, reps, and RPE (Rate of Percieved Exertion)
+- Log sets with weight, reps, and RPE (Rate of Perceived Exertion)
 - Automatic 1RM (One Rep Max) calculation using the Epley Formula
 - View your exercise history and track progress over time
 - Delete sets with a trash can icon (with confirmation)
@@ -26,7 +26,7 @@ A workout tracking app that calculate progressive overload using the Epley formu
 1. Clone the repo (git clone https://github.com/RyanJordan817/lift-logger.git)
 2. cd lift-logger
 3. Run `npm install`
-4. Add your `DATABASE_URL` to `.env` (e.g. DATABASE_URL=postgressql://...)
+4. Add your `DATABASE_URL` to `.env` (e.g. DATABASE_URL=postgresql://...)
 5. For a new database, run `npx prisma migrate deploy`
 6. Run `npm run dev:all`
 
@@ -44,4 +44,4 @@ Existing databases created with `db push` have no migration baseline. Before usi
 
 **Working Features:** Exercise tracking, set logging, 1RM calculations, RPE Tracking, User Authentication
 
-**Comming Soon:** progress charts, search/filters for exercises/sets/1RM
+**Coming Soon:** progress charts, search/filters for exercises/sets/1RM
