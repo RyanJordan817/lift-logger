@@ -207,7 +207,7 @@ app.post('/sets', async (req, res) => {
     return res.status(400).json({ error: formatZodError(parsed.error) })
   }
   try {
-    const exercise = await prisma.exercise.findUnique({
+    const exercise = await prisma.exercise.findFirst({
       where: { id: parsed.data.exerciseId, userId: res.locals.userId },
     })
 
@@ -266,7 +266,10 @@ app.get('/sets/getMax', async (req, res) => {
     }
 
     const sets = await prisma.set.findMany({
-      where: { exerciseId: parsed.data.exerciseId },
+      where: { 
+        exerciseId: parsed.data.exerciseId,
+        exercise: { userId: res.locals.userId }
+      },
       select: {
         id: true,
         exerciseId: true,
