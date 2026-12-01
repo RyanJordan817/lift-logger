@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useAuth } from '@clerk/react'
 import type { Exercise, LoggedSet, OneRepMaxEstimate } from '../types'
+import { createLiftLoggerApi } from '../api/liftLoggerApi'
 
 interface SetInput {
   exerciseId: string
@@ -23,36 +24,13 @@ export function useLiftLogger() {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
-  const apiFetch = useCallback(
-    async (path: string, init: RequestInit = {}) => {
-      const token = await getToken()
-      const headers = new Headers(init.headers)
-      if (token) headers.set('Authorization', `Bearer ${token}`)
-
-      return fetch(`${API_BASE}${path}`, { ...init, headers })
-    },
+  const request = useMemo(
+    () =>
+      createLiftLoggerApi({
+        baseUrl: API_BASE,
+        getToken,
+      }),
     [getToken]
-  )
-
-  const request = useCallback(
-    async <T>(path: string, init?: RequestInit): Promise<T> => {
-      const response = await apiFetch(path, init)
-      const data: unknown = await response.json().catch(() => null)
-
-      if (!response.ok) {
-        const message =
-          typeof data === 'object' &&
-          data !== null &&
-          'error' in data &&
-          typeof data.error === 'string'
-            ? data.error
-            : `Request failed with status ${String(response.status)}`
-        throw new Error(message)
-      }
-
-      return data as T
-    },
-    [apiFetch]
   )
 
   const refreshOneRepMaxHistory = useCallback(async () => {
