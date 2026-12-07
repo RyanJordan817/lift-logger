@@ -43,6 +43,6 @@ Existing databases created with `db push` have no migration baseline. Before usi
 
 ## Status
 
-**Working Features:** Exercise tracking, set logging, 1RM calculations, RPE Tracking, User Authentication
+**Working Features:** Exercise tracking, set logging, 1RM calculations, RPE Tracking, User Authentication, progress chart for 1RM
 
-**Coming Soon:** progress charts, search/filters for exercises/sets/1RM
+**Coming Soon:** search/filters for exercises/sets/1RM

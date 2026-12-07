@@ -1,6 +1,13 @@
 import { OneRepMaxList } from '../components/OneRepMaxList'
 import type { Exercise, OneRepMaxEstimate } from '../types'
 import styles from '../App.module.css'
+import { lazy, Suspense } from 'react'
+
+const OneRepMaxChart = lazy(() =>
+  import('../components/OneRepMaxChart').then(({ OneRepMaxChart }) => ({
+    default: OneRepMaxChart,
+  }))
+)
 
 interface OneRepMaxPageProps {
   exercises: Exercise[]
@@ -18,6 +25,11 @@ export function OneRepMaxPage({ exercises, estimates }: OneRepMaxPageProps) {
         </p>
       </header>
       <OneRepMaxList exercises={exercises} estimates={estimates} />
+      <Suspense
+        fallback={<p className={styles.emptyState}>Loading chart...</p>}
+      >
+        <OneRepMaxChart exercises={exercises} estimates={estimates} />
+      </Suspense>
     </section>
   )
 }
