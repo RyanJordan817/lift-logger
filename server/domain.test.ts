@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { 
+import {
   createExerciseSchema,
-  createSetSchema, 
-  deriveDailyOneRepMax, 
+  createSetSchema,
+  deriveDailyOneRepMax,
   epley1RM,
   formatZodError,
 } from './domain.js'
@@ -107,7 +107,7 @@ describe('createSetSchema boundaries', () => {
   })
 
   it('requires an exercis', () => {
-    const result = createSetSchema.safeParse({ ...base, exerciseId: ''})
+    const result = createSetSchema.safeParse({ ...base, exerciseId: '' })
     expect(result.success).toBe(false)
   })
 })
