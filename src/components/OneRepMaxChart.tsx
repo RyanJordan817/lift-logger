@@ -18,7 +18,7 @@ interface OneRepMaxChartProps {
 
 interface ChartPoint {
   date: string
-  oneRM: Number
+  oneRM: number
 }
 
 function formatAxisDate(date: string) {
@@ -43,7 +43,7 @@ export function OneRepMaxChart({ exercises, estimates }: OneRepMaxChartProps) {
 
   const selectedExercise =
     exercises.find((exercise) => exercise.id == requestedExerciseId) ??
-    exercises[0]
+    (exercises.length > 0 ? exercises[0] : undefined)
 
   const data: ChartPoint[] = selectedExercise
     ? estimates
@@ -128,7 +128,7 @@ export function OneRepMaxChart({ exercises, estimates }: OneRepMaxChartProps) {
 
                     <Tooltip
                       labelFormatter={(label) =>
-                        formatTooltipDate(String(label))
+                        typeof label === 'string' ? formatTooltipDate(label) : label
                       }
                       formatter={(value) => [
                         `${Number(value).toFixed(1)} lb`,
