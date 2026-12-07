@@ -12,7 +12,7 @@
     "format:check": "prettier --check src server *.ts *.js",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "tests": "vitest run"
   },
   "dependencies": {
     "@clerk/express": "^2.1.86",

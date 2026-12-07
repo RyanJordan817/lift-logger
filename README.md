@@ -5,6 +5,7 @@ A workout tracking app that calculate progressive overload using the Epley formu
 ## Live Demo
 
 **Try it yourself!:** [https://lift-logger-three.vercel.app/](https://lift-logger-three.vercel.app/)
+**Important Note: Free subscriptions for render and vercel cuases delayed requested by ≈1 minute**
 
 ## Tech Stack
 
