@@ -128,7 +128,9 @@ export function OneRepMaxChart({ exercises, estimates }: OneRepMaxChartProps) {
 
                     <Tooltip
                       labelFormatter={(label) =>
-                        typeof label === 'string' ? formatTooltipDate(label) : label
+                        typeof label === 'string'
+                          ? formatTooltipDate(label)
+                          : label
                       }
                       formatter={(value) => [
                         `${Number(value).toFixed(1)} lb`,

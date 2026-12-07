@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build:check": "npm run lint && npm run format:check && npm run tests",
+    "build": "npm run build:check && vite build",
     "server": "tsx server/index.ts",
     "dev:all": "concurrently \"npm run dev\" \"npm run server\"",
     "lint": "eslint .",
